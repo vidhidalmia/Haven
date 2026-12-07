@@ -1346,6 +1346,7 @@ let selectedMode = "Walk";
 let lastFocused = null;
 const CIRCUMFERENCE = 2 * Math.PI * 48;
 
+const guestDemo = new URLSearchParams(location.search).has('demo');
 let contacts = [];
 
 /* Protected person shown in the Emergency Contact view — randomized on load
@@ -1381,6 +1382,20 @@ function applyProtectedPersonToUI() {
 
 let account = null;
 async function api(path, data) {
+    if (guestDemo) {
+        switch (path) {
+            case '/api/contacts/add':
+                return [...contacts, { ...data, id: crypto.randomUUID(), initial: data.name[0].toUpperCase() }];
+            case '/api/contacts/remove':
+                return contacts.filter(contact => contact.id !== data.id);
+            case '/api/preferences':
+                return Object.assign(account, data);
+            case '/api/logout':
+                return {};
+            default:
+                throw new Error('This action requires the Haven server.');
+        }
+    }
     const response = await fetch(path, data === undefined ? {} : {
         method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(data)
     });
@@ -1509,6 +1524,7 @@ function recenterOnMe() {
     },()=>notify('Could not locate you','Check your browser location permission.','amber'),{timeout:10000});
 }
 async function callNumber(name, phone) {
+    if (guestDemo) return notify('Demo call', 'Calls are simulated in the guest demo.');
     const cleaned = (phone || '').trim();
     if (!cleaned) {
         notify('No phone number on file', `Add a phone number for ${name} first.`, 'amber');
@@ -2044,6 +2060,12 @@ async function init() {
     applyProtectedPersonToUI();
     updateDirections();
     await loadTheme();
+    if (guestDemo) {
+        document.querySelector('[onclick="signOut()"]').textContent = 'Restart demo';
+        signInAs({ name: 'Guest', email: 'Demo session · resets on reload', contacts: [] });
+        notify('Guest demo', 'Alerts and calls are simulated. Changes last until you reload.');
+        return;
+    }
     try {
         const profile = await api('/api/session');
         if (profile) signInAs(profile); else showAuthScreen();
