@@ -1,5 +1,7 @@
 # Haven
 
+[Open the Haven guest demo](https://rawcdn.githack.com/vidhidalmia/Haven/5a09261c472402079d7a2c1a527777b781de8793/Haven.html?demo). If the host shows a notice, select **Open the page**. Guest changes reset on reload. Alerts and calls are simulated.
+
 Haven is a hackathon prototype for planning a trip and rehearsing a missed safety check-in. It combines a traveler dashboard with simulated emergency contact and responder views. The project uses vanilla HTML, CSS, and JavaScript, a Node.js HTTP server, and SQLite.
 
 **Demo scope.** Journey timers, safety scores, contact alerts, and responder activity are simulated in the browser. Haven does not automatically notify anyone, dispatch responders, or share live location with contacts. Use it as a demo, not as an emergency service.
