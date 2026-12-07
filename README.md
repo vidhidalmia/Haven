@@ -1,6 +1,7 @@
 ﻿# Haven
 
 Haven is a journey-planning and personal safety hackathon project built with Node.js and SQLite. Users can create an account, save emergency contacts, and open walking, driving, or transit directions in Google Maps.
+Haven brings route planning, check-ins, and emergency contacts into one journey dashboard. Our prototype lets you follow a trip from departure through a simulated missed check-in and see what each person involved would see.
 
 ## Run locally
 
