@@ -35,7 +35,7 @@ async function body(req) {
     fail(400, 'Invalid JSON object.');
 }
 const html = fs.readFileSync(path.join(__dirname, 'Haven.html'));
-http.createServer(async (req, res) => {
+const server = http.createServer(async (req, res) => {
     const route = req.url.split('?')[0];
     const send = data => { res.setHeader('Content-Type','application/json'); res.end(JSON.stringify(data)); };
     res.setHeader('Cache-Control','no-store');
@@ -115,4 +115,9 @@ http.createServer(async (req, res) => {
         }
         fail(404,'Unknown endpoint.');
     } catch (err) { res.statusCode=err.status || 500; send({error:err.status ? err.message : 'Service unavailable.'}); }
-}).listen(Number(process.env.PORT || 3001),process.env.HOST || '127.0.0.1');
+});
+server.listen(Number(process.env.PORT || 3001), process.env.HOST || '127.0.0.1', () => {
+    const { address, port, family } = server.address();
+    const host = family === 'IPv6' ? `[${address}]` : address;
+    console.log(`Haven listening at http://${host}:${port}`);
+});
